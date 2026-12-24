@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+.medusa/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Pictures uploaded in development, and the key of the local storefront
+apps/backend/static/
+.store/
+
+# Tests and reports
+coverage/
+playwright-report/
+test-results/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs and caches
+*.log
+.cache/
+.eslintcache
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# AI agent settings
+.claude
+.agent/

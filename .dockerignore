@@ -1,0 +1,12 @@
+**/node_modules
+**/.next
+**/.medusa
+**/.git
+**/.env
+**/.env.*
+.store
+apps/backend/static
+e2e/*
+!e2e/package.json
+test-results
+playwright-report

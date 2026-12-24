@@ -1,0 +1,46 @@
+import { CartDrawer, ConsentBanner, StoreProvider, TrackingScripts } from "@moduler/storefront-kit";
+import { storeUrl } from "@moduler/storefront-kit/server";
+import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
+import { loadPage } from "@/lib/pages";
+import { store } from "@/lib/storefront";
+import { trackers } from "@/lib/trackers";
+import "@/theme/tokens.css";
+import "@/theme/theme.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(storeUrl(store.config)),
+  title: { default: store.config.identity.name, template: `%s – ${store.config.identity.name}` },
+};
+export const viewport: Viewport = { themeColor: "#ffffff" };
+
+/** Pages are built at their first visit, because the backend does not run during the build. */
+export const generateStaticParams = () => [];
+
+/** What every page has: the texts, the cart, the privacy choice and the measuring tools. */
+export default async function RootLayout(props: {
+  children: ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale, messages, t } = await loadPage(props);
+  return (
+    <html lang={locale}>
+      <body>
+        <a href="#content" className="skip-link">
+          {t("nav.skip")}
+        </a>
+        <StoreProvider
+          config={store.publicConfig}
+          locale={locale}
+          messages={messages}
+          policyVersion={store.pages.policyVersion(locale)}
+        >
+          {props.children}
+          <CartDrawer />
+          <ConsentBanner policyPath="/cookies" />
+          <TrackingScripts trackers={trackers} />
+        </StoreProvider>
+      </body>
+    </html>
+  );
+}

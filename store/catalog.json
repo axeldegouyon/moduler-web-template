@@ -1,0 +1,375 @@
+{
+  "attributes": [
+    {
+      "key": "materials",
+      "label": "Materials",
+      "type": "list"
+    },
+    {
+      "key": "care",
+      "label": "Care",
+      "type": "text"
+    },
+    {
+      "key": "bundle",
+      "label": "Bundle that contains it",
+      "type": "text"
+    }
+  ],
+  "words": {
+    "fr": {
+      "Colour": "Couleur",
+      "Sand": "Sable",
+      "Slate": "Ardoise",
+      "Bowl": "Bol",
+      "Towel": "Torchon",
+      "Runner": "Chemin de table",
+      "Set": "Coffret"
+    }
+  },
+  "categories": [
+    {
+      "handle": "tableware",
+      "name": "Tableware",
+      "description": "Mugs, bowls and sets for every day.",
+      "translations": {
+        "fr": {
+          "name": "Vaisselle",
+          "description": "Tasses, bols et coffrets pour tous les jours."
+        }
+      }
+    },
+    {
+      "handle": "textiles",
+      "name": "Textiles",
+      "description": "Linen for the kitchen and the table.",
+      "translations": {
+        "fr": {
+          "name": "Textiles",
+          "description": "Du lin pour la cuisine et la table."
+        }
+      }
+    }
+  ],
+  "products": [
+    {
+      "handle": "stoneware-mug",
+      "title": "Stoneware mug",
+      "subtitle": "Keeps your coffee warm, morning after morning",
+      "description": "A mug with a wide handle and thick walls. It holds 300 ml.",
+      "translations": {
+        "fr": {
+          "title": "Tasse en grès",
+          "subtitle": "Garde votre café au chaud, matin après matin",
+          "description": "Une tasse à l'anse large et aux parois épaisses. Elle contient 300 ml.",
+          "attributes": {
+            "materials": ["Grès"],
+            "care": "Passe au lave-vaisselle"
+          }
+        }
+      },
+      "categories": ["tableware"],
+      "images": ["/images/mug-1.webp", "/images/mug-2.webp"],
+      "subscribable": false,
+      "attributes": {
+        "materials": ["Stoneware"],
+        "care": "Dishwasher safe",
+        "bundle": "breakfast-set"
+      },
+      "safety": {
+        "manufacturerName": "Sample Maker",
+        "manufacturerAddress": "2 Example Road, 69001 Lyon, France",
+        "manufacturerCountry": "fr",
+        "identifier": "MUG-1",
+        "warnings": {
+          "en": "Hot content: hold by the handle.",
+          "fr": "Contenu chaud : tenir par l'anse."
+        }
+      },
+      "claims": [
+        {
+          "locale": "en",
+          "text": "Dishwasher safe",
+          "evidence": "Test report SAMPLE-1"
+        },
+        {
+          "locale": "fr",
+          "text": "Passe au lave-vaisselle",
+          "evidence": "Test report SAMPLE-1"
+        }
+      ],
+      "variants": [
+        {
+          "sku": "MUG-SAND",
+          "title": "Sand",
+          "weightG": 350,
+          "prices": {
+            "eur": 18
+          },
+          "supplier": {
+            "sku": "S-MUG-SAND",
+            "unitCost": 4,
+            "currency": "eur"
+          },
+          "stock": 100,
+          "options": {
+            "Colour": "Sand"
+          },
+          "tiers": [
+            {
+              "from": 2,
+              "prices": {
+                "eur": 16.5
+              }
+            },
+            {
+              "from": 4,
+              "prices": {
+                "eur": 15
+              }
+            }
+          ]
+        },
+        {
+          "sku": "MUG-SLATE",
+          "title": "Slate",
+          "weightG": 350,
+          "prices": {
+            "eur": 18
+          },
+          "supplier": {
+            "sku": "S-MUG-SLATE",
+            "unitCost": 4,
+            "currency": "eur"
+          },
+          "stock": 100,
+          "options": {
+            "Colour": "Slate"
+          },
+          "tiers": [
+            {
+              "from": 2,
+              "prices": {
+                "eur": 16.5
+              }
+            },
+            {
+              "from": 4,
+              "prices": {
+                "eur": 15
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "breakfast-bowl",
+      "title": "Breakfast bowl",
+      "subtitle": "The right size for cereal, soup and fruit",
+      "description": "A deep bowl of 600 ml that stacks easily.",
+      "translations": {
+        "fr": {
+          "title": "Bol du petit-déjeuner",
+          "subtitle": "La bonne taille pour les céréales, la soupe et les fruits",
+          "description": "Un bol profond de 600 ml, qui s'empile facilement.",
+          "attributes": {
+            "materials": ["Grès"],
+            "care": "Passe au lave-vaisselle"
+          }
+        }
+      },
+      "categories": ["tableware"],
+      "images": ["/images/bowl-1.webp"],
+      "attributes": {
+        "materials": ["Stoneware"],
+        "care": "Dishwasher safe",
+        "bundle": "breakfast-set"
+      },
+      "safety": {
+        "manufacturerName": "Sample Maker",
+        "manufacturerAddress": "2 Example Road, 69001 Lyon, France",
+        "manufacturerCountry": "fr",
+        "identifier": "BOWL-1",
+        "warnings": {
+          "en": "None.",
+          "fr": "Aucun."
+        }
+      },
+      "variants": [
+        {
+          "sku": "BOWL",
+          "title": "Bowl",
+          "weightG": 500,
+          "prices": {
+            "eur": 22
+          },
+          "supplier": {
+            "sku": "S-BOWL",
+            "unitCost": 6,
+            "currency": "eur"
+          },
+          "stock": 100
+        }
+      ]
+    },
+    {
+      "handle": "linen-towel",
+      "title": "Linen kitchen towel",
+      "subtitle": "Dries fast and leaves no fluff",
+      "description": "Washed linen, 50 by 70 cm, with a loop to hang it.",
+      "translations": {
+        "fr": {
+          "title": "Torchon en lin",
+          "subtitle": "Sèche vite et ne laisse aucune peluche",
+          "description": "Lin lavé, 50 sur 70 cm, avec une attache pour le suspendre.",
+          "attributes": {
+            "materials": ["Lin"],
+            "care": "Lavage à 60 °C"
+          }
+        }
+      },
+      "categories": ["textiles"],
+      "images": ["/images/towel-1.webp"],
+      "attributes": {
+        "materials": ["Linen"],
+        "care": "Wash at 60 °C"
+      },
+      "safety": {
+        "manufacturerName": "Sample Maker",
+        "manufacturerAddress": "2 Example Road, 69001 Lyon, France",
+        "manufacturerCountry": "fr",
+        "identifier": "TOWEL-1",
+        "warnings": {
+          "en": "Keep away from flames.",
+          "fr": "Tenir loin des flammes."
+        }
+      },
+      "variants": [
+        {
+          "sku": "TOWEL",
+          "title": "Towel",
+          "weightG": 150,
+          "prices": {
+            "eur": 14
+          },
+          "supplier": {
+            "sku": "S-TOWEL",
+            "unitCost": 3,
+            "currency": "eur"
+          },
+          "stock": 100,
+          "tiers": [
+            {
+              "from": 3,
+              "prices": {
+                "eur": 12
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "handle": "table-runner",
+      "title": "Linen table runner",
+      "subtitle": "Dresses a table in ten seconds",
+      "description": "Washed linen, 40 by 150 cm.",
+      "translations": {
+        "fr": {
+          "title": "Chemin de table en lin",
+          "subtitle": "Habille une table en dix secondes",
+          "description": "Lin lavé, 40 sur 150 cm.",
+          "attributes": {
+            "materials": ["Lin"],
+            "care": "Lavage à 60 °C"
+          }
+        }
+      },
+      "categories": ["textiles"],
+      "images": ["/images/runner-1.webp"],
+      "attributes": {
+        "materials": ["Linen"],
+        "care": "Wash at 60 °C"
+      },
+      "safety": {
+        "manufacturerName": "Sample Maker",
+        "manufacturerAddress": "2 Example Road, 69001 Lyon, France",
+        "manufacturerCountry": "fr",
+        "identifier": "RUNNER-1",
+        "warnings": {
+          "en": "Keep away from flames.",
+          "fr": "Tenir loin des flammes."
+        }
+      },
+      "variants": [
+        {
+          "sku": "RUNNER",
+          "title": "Runner",
+          "weightG": 250,
+          "prices": {
+            "eur": 32
+          },
+          "supplier": {
+            "sku": "S-RUNNER",
+            "unitCost": 9,
+            "currency": "eur"
+          },
+          "stock": 100
+        }
+      ]
+    },
+    {
+      "handle": "breakfast-set",
+      "title": "Breakfast set for two",
+      "subtitle": "Two mugs and two bowls, for less than bought one by one",
+      "description": "Everything two people need in the morning.",
+      "translations": {
+        "fr": {
+          "title": "Coffret petit-déjeuner pour deux",
+          "subtitle": "Deux tasses et deux bols, moins chers qu'à l'unité",
+          "description": "Tout ce dont deux personnes ont besoin le matin.",
+          "attributes": {
+            "materials": ["Grès"],
+            "care": "Passe au lave-vaisselle"
+          }
+        }
+      },
+      "categories": ["tableware"],
+      "images": ["/images/set-1.webp"],
+      "attributes": {
+        "materials": ["Stoneware"],
+        "care": "Dishwasher safe"
+      },
+      "safety": {
+        "manufacturerName": "Sample Maker",
+        "manufacturerAddress": "2 Example Road, 69001 Lyon, France",
+        "manufacturerCountry": "fr",
+        "identifier": "SET-1",
+        "warnings": {
+          "en": "Hot content: hold by the handle.",
+          "fr": "Contenu chaud : tenir par l'anse."
+        }
+      },
+      "variants": [
+        {
+          "sku": "SET-TWO",
+          "title": "Set",
+          "prices": {
+            "eur": 68
+          },
+          "components": [
+            {
+              "sku": "MUG-SAND",
+              "quantity": 2
+            },
+            {
+              "sku": "BOWL",
+              "quantity": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

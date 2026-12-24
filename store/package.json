@@ -1,0 +1,21 @@
+{
+  "name": "@store/settings",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Everything that makes this store different from another: config, catalog, texts and pages.",
+  "exports": {
+    ".": "./store.config.ts",
+    "./messages": "./messages/index.ts",
+    "./catalog.json": "./catalog.json"
+  },
+  "scripts": {
+    "test": "node --test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@moduler/config": "1.0.0"
+  },
+  "devDependencies": {
+    "@moduler/storefront-kit": "1.0.0"
+  }
+}

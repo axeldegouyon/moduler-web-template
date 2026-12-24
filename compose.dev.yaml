@@ -1,0 +1,21 @@
+# The services both apps need in development: `npm run services`.
+name: store-dev
+
+services:
+  postgres:
+    image: postgres:17.12-alpine
+    environment:
+      POSTGRES_USER: medusa
+      POSTGRES_PASSWORD: medusa
+      POSTGRES_DB: medusa
+    ports:
+      - "127.0.0.1:5442:5432"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medusa"]
+      interval: 2s
+      retries: 20
+
+volumes:
+  postgres:

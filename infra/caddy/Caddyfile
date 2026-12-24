@@ -1,0 +1,41 @@
+# The only door to the store: TLS for every address, and nothing else of the backend than
+# what the admin and the providers' callbacks need. Client addresses are not logged.
+{
+	admin off
+	log {
+		level WARN
+	}
+}
+
+(common) {
+	encode zstd gzip
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+}
+
+{$STORE_ADDRESS} {
+	import common
+	reverse_proxy storefront:3000
+}
+
+{$ADMIN_ADDRESS} {
+	import common
+	header X-Frame-Options DENY
+
+	@backend path /app /app/* /admin/* /auth/* /cloud/* /hooks/*
+	handle @backend {
+		reverse_proxy backend:9000
+	}
+	handle / {
+		redir * /app
+	}
+	handle {
+		respond 404
+	}
+}
+
+import /etc/caddy/sites/*.caddy

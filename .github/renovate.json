@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    "docker:pinDigests",
+    ":pinAllExceptPeerDependencies"
+  ],
+  "schedule": ["before 6am on monday"],
+  "minimumReleaseAge": "7 days",
+  "packageRules": [
+    {
+      "groupName": "Moduler",
+      "description": "The packages of the store's engine move together, as soon as they are out.",
+      "matchPackageNames": ["@moduler/**"],
+      "minimumReleaseAge": null,
+      "schedule": ["at any time"]
+    },
+    { "groupName": "Medusa", "matchPackageNames": ["@medusajs/**"] },
+    {
+      "groupName": "Next and React",
+      "matchPackageNames": ["next", "react", "react-dom", "@types/react", "@types/react-dom"]
+    }
+  ],
+  "vulnerabilityAlerts": { "enabled": true, "schedule": ["at any time"], "minimumReleaseAge": null }
+}
