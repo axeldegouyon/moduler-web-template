@@ -1,5 +1,10 @@
-import { Breadcrumbs, RelatedProducts } from "@moduler/storefront-kit";
-import { breadcrumbsData, JsonLd, PageContent, pageMetadata } from "@moduler/storefront-kit/server";
+import { Breadcrumbs, RelatedProducts } from "@modulerjs/storefront-kit";
+import {
+  breadcrumbsData,
+  JsonLd,
+  PageContent,
+  pageMetadata,
+} from "@modulerjs/storefront-kit/server";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { loadPage } from "@/lib/pages";

@@ -1,4 +1,4 @@
-import { createMessages, translator } from "@moduler/storefront-kit";
+import { createMessages, translator } from "@modulerjs/storefront-kit";
 import { type StoreMessages, storeMessages } from "@store/settings/messages";
 
 export type ThemeText = (
@@ -14,5 +14,5 @@ export type ThemeText = (
  */
 export function textsOf(locale: string) {
   const messages = createMessages(locale, storeMessages(locale));
-  return { messages, t: translator(messages) as ThemeText };
+  return { messages, t: translator(messages, locale) as ThemeText };
 }

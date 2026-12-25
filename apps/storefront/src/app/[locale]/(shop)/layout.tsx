@@ -3,7 +3,7 @@ import {
   ConsentSettingsButton,
   LocaleSwitcher,
   ReferralNotice,
-} from "@moduler/storefront-kit";
+} from "@modulerjs/storefront-kit";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { loadPage } from "@/lib/pages";

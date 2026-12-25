@@ -1,4 +1,4 @@
-import { ConsentSettingsButton } from "@moduler/storefront-kit";
+import { ConsentSettingsButton } from "@modulerjs/storefront-kit";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { loadPage } from "@/lib/pages";

@@ -1,16 +1,22 @@
-import type { IntegrationAdapters } from "@moduler/config";
+import type { IntegrationAdapters } from "@modulerjs/config";
+import { MetaSink } from "@modulerjs/integration-analytics-meta/server";
+import { DittofeedMailer } from "@modulerjs/integration-email-dittofeed/server";
+import { SmtpMailer } from "@modulerjs/integration-email-smtp/server";
+import { DittofeedMarketing } from "@modulerjs/integration-marketing-dittofeed/server";
+import { paypalPayments } from "@modulerjs/integration-payment-paypal/server";
 
 /**
- * The email, marketing and analytics services this store can use besides those of Moduler
- * ("smtp" and "dittofeed"). The store config names the one it uses: `email.adapterKey`,
- * `marketing.adapterKey` and `analytics.sinks`. Each adapter implements an interface of
- * `@moduler/config`: `TransactionalMailer`, `MarketingGateway` or `EventSink`.
- *
- * To change the words of the emails sent by SMTP, install `smtp` again with your own:
- * `mailers: { smtp: (context) => new SmtpMailer(context, { en: { order_placed: { … } } }) }`.
+ * The server side of the integrations of `store/integrations.ts`, by name. Only those that the
+ * store config uses are created. An adapter of your own implements `TransactionalMailer`,
+ * `MarketingGateway` or `EventSink` of `@modulerjs/config`, or names a payment module of Medusa.
  */
 export const integrations: IntegrationAdapters = {
-  mailers: {},
-  marketing: {},
-  sinks: {},
+  email: {
+    // To change words, give your own: `new SmtpMailer(context, { en: { order_placed: { … } } })`.
+    smtp: (context) => new SmtpMailer(context),
+    dittofeed: (context) => new DittofeedMailer(context),
+  },
+  marketing: { dittofeed: (context) => new DittofeedMarketing(context) },
+  analytics: { meta: (context) => new MetaSink(context) },
+  payments: { paypal: paypalPayments },
 };

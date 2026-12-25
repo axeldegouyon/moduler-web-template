@@ -1,4 +1,4 @@
-import { AffiliatePortal } from "@moduler/storefront-kit";
+import { AffiliatePortal } from "@modulerjs/storefront-kit";
 import { loadPage, privateMetadata } from "@/lib/pages";
 
 export const generateMetadata = privateMetadata("/affiliates", "affiliate.totals");

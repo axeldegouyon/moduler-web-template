@@ -1,5 +1,5 @@
 import type { ExecArgs } from "@medusajs/framework/types";
-import { setupIntegrations } from "@moduler/medusa-plugin/integrations";
+import { setupIntegrations } from "@modulerjs/medusa-plugin/integrations";
 import config from "@store/settings";
 import { integrations } from "../integrations";
 

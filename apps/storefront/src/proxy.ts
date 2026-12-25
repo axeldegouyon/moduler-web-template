@@ -1,4 +1,4 @@
-import { storeProxy } from "@moduler/storefront-kit/proxy";
+import { storeProxy } from "@modulerjs/storefront-kit/proxy";
 import settings from "@store/settings";
 
 /** Sends an address without a language to the visitor's own, and protects every page. */

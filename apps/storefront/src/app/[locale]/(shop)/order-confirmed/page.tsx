@@ -1,4 +1,4 @@
-import { OrderConfirmation, RelatedProducts } from "@moduler/storefront-kit";
+import { OrderConfirmation, RelatedProducts } from "@modulerjs/storefront-kit";
 import { loadPage, privateMetadata } from "@/lib/pages";
 import { store } from "@/lib/storefront";
 import { UsageSteps } from "@/views/product";

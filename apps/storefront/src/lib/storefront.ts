@@ -1,13 +1,13 @@
 import "server-only";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { createStorefront } from "@moduler/storefront-kit/server";
+import { createStorefront } from "@modulerjs/storefront-kit/server";
 import config from "@store/settings";
 
 /** In a container the app starts from the root of the repo; in development, from its folder. */
 const root = process.env.STORE_ROOT ?? join(process.cwd(), "../..");
 
-/** @returns The storefront's public key, which the seed of the backend writes to a file. */
+/** @returns The storefront's public key, which the backend writes to a file. */
 function publishableKey(): string {
   if (process.env.MEDUSA_PUBLISHABLE_KEY) return process.env.MEDUSA_PUBLISHABLE_KEY;
   const file = process.env.PUBLISHABLE_KEY_FILE ?? join(root, ".store/publishable-key");

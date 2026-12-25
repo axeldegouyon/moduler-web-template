@@ -1,10 +1,17 @@
 "use client";
 
-import type { TrackerFactory } from "@moduler/storefront-kit";
+import { googleTagTrackers } from "@modulerjs/integration-analytics-google-tag/browser";
+import { metaTrackers } from "@modulerjs/integration-analytics-meta/browser";
+import { umamiTrackers } from "@modulerjs/integration-analytics-umami/browser";
+import type { Trackers } from "@modulerjs/storefront-kit";
 
 /**
- * The analytics tools this store can use besides Umami; `analytics.adapterKey` in the store
- * config picks one. Each factory returns objects that implement `Tracker`, and the origins they
- * need are listed in `analytics.origins`.
+ * The browser side of the analytics integrations of `store/integrations.ts`, by name. Only
+ * those of `analytics.adapterKeys` start, and only with the consent they need. A tracker of
+ * your own implements `Tracker` of `@modulerjs/config/browser`.
  */
-export const trackers: Readonly<Record<string, TrackerFactory>> = {};
+export const trackers: Trackers = {
+  umami: umamiTrackers,
+  meta: metaTrackers,
+  googleTag: googleTagTrackers,
+};

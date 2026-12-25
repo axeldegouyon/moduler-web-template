@@ -10,8 +10,13 @@ import {
   RelatedProducts,
   Reviews,
   SafetyInfo,
-} from "@moduler/storefront-kit";
-import { breadcrumbsData, JsonLd, pageMetadata, productData } from "@moduler/storefront-kit/server";
+} from "@modulerjs/storefront-kit";
+import {
+  breadcrumbsData,
+  JsonLd,
+  pageMetadata,
+  productData,
+} from "@modulerjs/storefront-kit/server";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { loadPage } from "@/lib/pages";

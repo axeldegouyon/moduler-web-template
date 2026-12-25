@@ -1,5 +1,5 @@
 import "server-only";
-import { pageMetadata } from "@moduler/storefront-kit/server";
+import { pageMetadata } from "@modulerjs/storefront-kit/server";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { store } from "./storefront";

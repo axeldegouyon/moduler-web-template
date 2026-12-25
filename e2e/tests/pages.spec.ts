@@ -104,6 +104,15 @@ test("the catalog speaks the language of the page", async ({ page }) => {
   await expect(page.getByRole("dialog").getByText("Tasse en grès")).toBeVisible();
 });
 
+test("a visitor finds the language they chose again", async ({ page }) => {
+  await page.goto("/en");
+  await page.getByRole("link", { name: "Deutsch" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "de");
+  await page.goto("/");
+  await expect(page).toHaveURL(/\/de$/);
+  await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+});
+
 test("search engines get the pages in every language and the right rules", async ({ request }) => {
   const sitemap = await (await request.get("/sitemap.xml")).text();
   expect(sitemap).toContain("/en/products/stoneware-mug");

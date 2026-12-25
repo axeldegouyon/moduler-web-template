@@ -5,8 +5,8 @@ import {
   RatingSummary,
   Reviews,
   SafetyInfo,
-} from "@moduler/storefront-kit";
-import { pageMetadata } from "@moduler/storefront-kit/server";
+} from "@modulerjs/storefront-kit";
+import { pageMetadata } from "@modulerjs/storefront-kit/server";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { loadPage } from "@/lib/pages";

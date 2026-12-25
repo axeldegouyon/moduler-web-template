@@ -1,4 +1,4 @@
-import { pageMetadata } from "@moduler/storefront-kit/server";
+import { pageMetadata } from "@modulerjs/storefront-kit/server";
 import type { Metadata } from "next";
 import { loadPage } from "@/lib/pages";
 import { store } from "@/lib/storefront";

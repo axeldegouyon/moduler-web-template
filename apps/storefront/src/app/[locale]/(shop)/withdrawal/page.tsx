@@ -1,4 +1,4 @@
-import { WithdrawalPage } from "@moduler/storefront-kit";
+import { WithdrawalPage } from "@modulerjs/storefront-kit";
 import { loadPage, privateMetadata } from "@/lib/pages";
 
 export const generateMetadata = privateMetadata("/withdrawal", "withdrawal.title");
