@@ -11,7 +11,7 @@ export default defineConfig({
   workers: 4,
   timeout: 45_000,
   reporter: "list",
-  use: { baseURL, locale: "en-GB", trace: "retain-on-failure" },
+  use: { baseURL, locale: "en-GB", trace: "retain-on-failure", actionTimeout: 10_000 },
   projects: [
     { name: "desktop", use: devices["Desktop Chrome"], testIgnore: /performance/ },
     { name: "mobile", use: devices["Pixel 7"], testIgnore: /performance/ },

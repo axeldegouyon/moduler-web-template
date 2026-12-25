@@ -16,7 +16,10 @@
   --color-focus: #1d5a49;
 
   /* Type */
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* The visitor's own fonts, which draw every script without a download. A font of the store
+     covers only some scripts: name it first and keep these after it. */
+  --font-body:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
   --font-heading: var(--font-body);
   --text-small: 0.875rem;
   --text-body: 1rem;

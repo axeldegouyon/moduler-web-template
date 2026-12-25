@@ -1,0 +1,29 @@
+name: Release of the template
+
+# Runs in the template only: the repository of a store is not a template.
+on:
+  push:
+    branches: [main]
+    paths: [package.json]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    if: github.event.repository.is_template
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Create the release of this version, once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -r .version package.json)
+          gh release view "v$version" > /dev/null 2>&1 && exit
+          awk -v title="## $version" '$0 == title { found = 1; next } /^## / { found = 0 } found' CHANGELOG.md > notes.md
+          gh release create "v$version" --target "$GITHUB_SHA" --title "$version" --notes-file notes.md

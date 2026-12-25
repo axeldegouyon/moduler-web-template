@@ -1,0 +1,62 @@
+name: Deploy
+
+# Tests every change of main. With the variable DEPLOY set to "true", also builds its images and
+# updates the server, which comes back to the previous version when the new one fails.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+
+  images:
+    if: vars.DEPLOY == 'true'
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      # Names of images are in lower case.
+      - id: name
+        run: echo "prefix=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/images
+        with:
+          prefix: ${{ steps.name.outputs.prefix }}
+      - name: Send the images to the registry of GitHub
+        env:
+          PREFIX: ${{ steps.name.outputs.prefix }}
+          TOKEN: ${{ github.token }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          for image in backend storefront backup; do docker push "$PREFIX-$image:$GITHUB_SHA"; done
+          docker logout ghcr.io
+
+  server:
+    needs: images
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: production
+    # One update at a time, and never one that is cut in the middle.
+    concurrency: { group: production }
+    steps:
+      - name: Update the server
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER_NAME: ${{ secrets.DEPLOY_USER }}
+          KEY: ${{ secrets.DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          (umask 077 && echo "$KEY" > ~/.ssh/deploy)
+          # The server only accepts the id of a commit from this key: see the operations guide.
+          ssh -i ~/.ssh/deploy -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 \
+            "$USER_NAME@$HOST" "$GITHUB_SHA"

@@ -1,11 +1,11 @@
-import type { SupplierGatewayFactory } from "@moduler/config";
-import { SandboxSupplierAdapter } from "@moduler/supplier-testkit";
-import catalog from "@store/settings/catalog.json";
+import type { SupplierGatewayFactory } from "@modulerjs/config";
+import { SandboxSupplierAdapter } from "@modulerjs/supplier-testkit";
+import catalog from "@store/demo/catalog.json";
 
 /**
  * The suppliers this store can use; `supplier.adapterKey` in the store config picks one. A
  * real supplier is an adapter that implements `SupplierGateway` and passes the contract tests
- * of `@moduler/supplier-testkit`. "manual" is built in: orders wait for an operator.
+ * of `@modulerjs/supplier-testkit`. "manual" is built in: orders wait for an operator.
  */
 export const supplierAdapters: Readonly<Record<string, SupplierGatewayFactory>> = {
   /**

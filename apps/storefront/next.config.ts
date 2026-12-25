@@ -1,6 +1,6 @@
 import { root } from "./env.ts";
 import { join } from "node:path";
-import { checkContent, securityHeaders } from "@moduler/storefront-kit/next-config";
+import { checkContent, securityHeaders } from "@modulerjs/storefront-kit/next-config";
 import config from "@store/settings";
 import type { NextConfig } from "next";
 import { PHASE_PRODUCTION_BUILD } from "next/constants.js";

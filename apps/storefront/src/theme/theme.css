@@ -31,6 +31,13 @@ h1 {
   font-size: var(--text-h1);
   letter-spacing: -0.015em;
 }
+/* Letters that join, or carry marks above and below, need their natural space. */
+:is(h1, .mk-stars):lang(ar, fa, he, hi, th, ur) {
+  letter-spacing: normal;
+}
+:is(h1, h2, h3):lang(ar, fa, hi, th, ur, vi) {
+  line-height: 1.5;
+}
 h2 {
   font-size: var(--text-h2);
 }
@@ -762,7 +769,8 @@ details > summary {
   max-width: none;
   height: 100dvh;
   max-height: none;
-  margin: 0 0 0 auto;
+  margin: 0;
+  margin-inline-start: auto;
 }
 .mk-drawer-content {
   display: grid;
@@ -829,7 +837,8 @@ progress {
 .mk-quantity {
   display: inline-flex;
   align-items: center;
-  margin: var(--space-2) var(--space-4) var(--space-1) 0;
+  margin-block: var(--space-2) var(--space-1);
+  margin-inline-end: var(--space-4);
   border: 1px solid var(--color-control);
   border-radius: var(--radius-small);
 }
@@ -849,7 +858,7 @@ progress {
   gap: var(--space-1) var(--space-4);
 }
 .mk-totals dd {
-  text-align: right;
+  text-align: end;
 }
 .mk-total {
   padding-top: var(--space-2);
@@ -992,6 +1001,10 @@ progress {
   background: var(--color-background);
   box-shadow: 0 8px 32px rgb(0 0 0 / 0.18);
   font-size: var(--text-small);
+}
+/* Room to scroll to the last links, such as the languages, before the visitor has answered. */
+body:has(.mk-consent) .site-footer {
+  padding-block-end: 60dvh;
 }
 .mk-consent-actions {
   display: flex;

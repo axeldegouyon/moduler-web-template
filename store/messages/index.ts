@@ -1,12 +1,14 @@
-import type { Messages } from "@moduler/storefront-kit";
+import type { Messages } from "@modulerjs/storefront-kit";
+import { de } from "./de.ts";
 import { en, type ThemeMessages } from "./en.ts";
+import { es } from "./es.ts";
 import { fr } from "./fr.ts";
 
 /** The texts of the views, and any text of the kit the store words its own way. */
 export type StoreMessages = ThemeMessages & Partial<Messages>;
 
 /** One entry per language of the store. */
-const MESSAGES: Readonly<Record<string, StoreMessages>> = { en, fr };
+const MESSAGES: Readonly<Record<string, StoreMessages>> = { en, fr, es, de };
 
 /**
  * Get the store's texts in a locale.

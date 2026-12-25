@@ -12,15 +12,33 @@
     {
       "groupName": "Moduler",
       "description": "The packages of the store's engine move together, as soon as they are out.",
-      "matchPackageNames": ["@moduler/**"],
+      "matchPackageNames": ["@modulerjs/**"],
       "minimumReleaseAge": null,
       "schedule": ["at any time"]
     },
+    {
+      "description": "Their small fixes merge by themselves once the tests pass.",
+      "matchPackageNames": ["@modulerjs/**"],
+      "matchUpdateTypes": ["patch"],
+      "automerge": true
+    },
     { "groupName": "Medusa", "matchPackageNames": ["@medusajs/**"] },
+    {
+      "description": "Its fixes can be about security before any advisory says so. They still need a review.",
+      "matchPackageNames": ["@medusajs/**"],
+      "matchUpdateTypes": ["patch"],
+      "minimumReleaseAge": null,
+      "schedule": ["at any time"]
+    },
     {
       "groupName": "Next and React",
       "matchPackageNames": ["next", "react", "react-dom", "@types/react", "@types/react-dom"]
     }
   ],
-  "vulnerabilityAlerts": { "enabled": true, "schedule": ["at any time"], "minimumReleaseAge": null }
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "schedule": ["at any time"],
+    "minimumReleaseAge": null
+  }
 }

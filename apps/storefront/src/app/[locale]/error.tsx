@@ -1,6 +1,6 @@
 "use client";
 
-import { useStore } from "@moduler/storefront-kit";
+import { useStore } from "@modulerjs/storefront-kit";
 import type { ThemeText } from "@/lib/texts";
 
 /** What a visitor sees when a page fails; the details stay in the server's logs. */

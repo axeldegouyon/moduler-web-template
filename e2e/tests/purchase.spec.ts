@@ -82,7 +82,7 @@ test("the photos of a review are sent with it", async ({ page }) => {
     buffer: Buffer.from("sample photo"),
   });
   await page.getByLabel("Name shown with your review").fill("Sample");
-  await page.getByLabel(/^I agree that my review/).check();
+  await page.getByLabel(/^I agree to my review/).check();
   await page.getByRole("button", { name: "Send my review" }).click();
   await expect(page.getByText(/^Thank you\. Your review/)).toBeVisible();
   expect(sent).toMatchObject({

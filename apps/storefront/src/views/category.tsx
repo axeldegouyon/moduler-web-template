@@ -1,5 +1,5 @@
-import { Breadcrumbs, Pagination, ProductGrid } from "@moduler/storefront-kit";
-import { breadcrumbsData, JsonLd } from "@moduler/storefront-kit/server";
+import { Breadcrumbs, Pagination, ProductGrid } from "@modulerjs/storefront-kit";
+import { breadcrumbsData, JsonLd } from "@modulerjs/storefront-kit/server";
 import { notFound } from "next/navigation";
 import { store } from "@/lib/storefront";
 import { textsOf } from "@/lib/texts";

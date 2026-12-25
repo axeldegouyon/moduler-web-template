@@ -1,6 +1,6 @@
 "use client";
 
-import { useStore } from "@moduler/storefront-kit";
+import { useStore } from "@modulerjs/storefront-kit";
 import Link from "next/link";
 import type { ThemeText } from "@/lib/texts";
 

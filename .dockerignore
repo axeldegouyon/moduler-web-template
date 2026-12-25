@@ -5,6 +5,7 @@
 **/.env
 **/.env.*
 .store
+local
 apps/backend/static
 e2e/*
 !e2e/package.json

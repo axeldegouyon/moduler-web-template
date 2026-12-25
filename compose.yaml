@@ -1,4 +1,4 @@
-# The whole store on one server: `docker compose up -d --build`. The tools beside it start
+# The whole store on one server, started by `npm run deploy`. The tools beside it start
 # with COMPOSE_PROFILES in `.env`: analytics, marketing, monitoring, backup.
 name: ${COMPOSE_PROJECT_NAME:-store}
 
@@ -12,16 +12,15 @@ x-service: &service
 x-backend: &backend
   <<: *service
   extends: { file: infra/settings.yaml, service: settings }
-  image: store-backend:${RELEASE:-latest}
+  image: ${IMAGE_PREFIX:-store}-backend:${RELEASE:-latest}
   cap_drop: ["ALL"]
   build:
     context: .
     dockerfile: apps/backend/Dockerfile
     network: ${BUILD_NETWORK:-default}
-    secrets: ["npmrc"]
   environment:
-    &backend-environment # The database is on this server, on a network without a way out: it needs no TLS.
-    DATABASE_URL: postgres://medusa:${MEDUSA_DB_PASSWORD:?run npm run setup}@postgres:5432/medusa?sslmode=disable
+    &backend-environment # The database of this server is on a network without a way out: it needs no TLS.
+    DATABASE_URL: &database ${EXTERNAL_DATABASE_URL:-postgres://medusa:${MEDUSA_DB_PASSWORD:?run npm run setup}@postgres:5432/medusa?sslmode=disable}
     REDIS_URL: redis://:${REDIS_PASSWORD:?run npm run setup}@redis:6379
     ADMIN_URL: https://${ADMIN_ADDRESS:?}
     LOG_LEVEL: ${LOG_LEVEL:-info}
@@ -83,7 +82,7 @@ services:
   storefront:
     <<: *service
     extends: { file: infra/settings.yaml, service: settings }
-    image: store-storefront:${RELEASE:-latest}
+    image: ${IMAGE_PREFIX:-store}-storefront:${RELEASE:-latest}
     cap_drop: ["ALL"]
     build:
       context: .
@@ -91,7 +90,6 @@ services:
       network: ${BUILD_NETWORK:-default}
       args:
         IMAGE_HOSTS: ${IMAGE_HOSTS:-}
-      secrets: ["npmrc"]
     environment:
       MEDUSA_URL: http://backend:9000
       STOREFRONT_REVALIDATE_SECRET: ${STOREFRONT_REVALIDATE_SECRET:?}
@@ -103,14 +101,24 @@ services:
     depends_on:
       backend: { condition: service_healthy }
 
-  # Updates the database and the catalog's settings, then stops; the apps wait for it.
+  # Updates the database and applies the store config, then stops; the apps wait for it.
   migrate:
     <<: *backend
     restart: "no"
     command:
-      ["sh", "-c", "medusa db:migrate --execute-safe-links && medusa exec ./src/scripts/seed.js"]
+      [
+        "sh",
+        "-c",
+        "medusa db:migrate --execute-safe-links && medusa exec ./src/scripts/configure.js",
+      ]
     healthcheck: { disable: true }
-    networks: [internal]
+    volumes:
+      - uploads:/app/apps/backend/.medusa/server/static
+      - store-key:/run/store
+      # A catalog to import, and its pictures.
+      - ./local:/app/local:ro
+    # Outside for a database on another server, and the rates of the supplier.
+    networks: [edge, internal]
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
@@ -284,13 +292,13 @@ services:
   backup:
     <<: *service
     profiles: [backup]
-    image: store-backup:${RELEASE:-latest}
+    image: ${IMAGE_PREFIX:-store}-backup:${RELEASE:-latest}
     cap_drop: ["ALL"]
     build:
       context: .
       dockerfile: infra/backup/Dockerfile
     environment:
-      MEDUSA_DB_PASSWORD: ${MEDUSA_DB_PASSWORD:?}
+      MEDUSA_DATABASE_URL: *database
       UMAMI_DB_PASSWORD: ${UMAMI_DB_PASSWORD:?}
       DITTOFEED_DB_PASSWORD: ${DITTOFEED_DB_PASSWORD:?}
       BACKUP_REPORT_TOKEN: ${BACKUP_REPORT_TOKEN:?}
@@ -324,8 +332,3 @@ volumes:
   caddy:
   clickhouse:
   backup:
-
-secrets:
-  # npm's settings with a token that can only read the private packages.
-  npmrc:
-    file: ${NPMRC_FILE:-~/.npmrc}

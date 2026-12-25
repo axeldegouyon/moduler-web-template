@@ -13,7 +13,7 @@ import {
   TrustBar,
   VariantPicker,
   VolumeTiers,
-} from "@moduler/storefront-kit";
+} from "@modulerjs/storefront-kit";
 import { paymentMethods } from "@/lib/pages";
 import { store } from "@/lib/storefront";
 import { textsOf } from "@/lib/texts";

@@ -1,8 +1,15 @@
-import { CartDrawer, ConsentBanner, StoreProvider, TrackingScripts } from "@moduler/storefront-kit";
-import { storeUrl } from "@moduler/storefront-kit/server";
+import {
+  CartDrawer,
+  ConsentBanner,
+  directionOf,
+  StoreProvider,
+  TrackingScripts,
+} from "@modulerjs/storefront-kit";
+import { storeUrl } from "@modulerjs/storefront-kit/server";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { loadPage } from "@/lib/pages";
+import { paymentRenderers } from "@/lib/payments";
 import { store } from "@/lib/storefront";
 import { trackers } from "@/lib/trackers";
 import "@/theme/tokens.css";
@@ -24,7 +31,7 @@ export default async function RootLayout(props: {
 }) {
   const { locale, messages, t } = await loadPage(props);
   return (
-    <html lang={locale}>
+    <html lang={locale} dir={directionOf(locale)}>
       <body>
         <a href="#content" className="skip-link">
           {t("nav.skip")}
@@ -34,6 +41,7 @@ export default async function RootLayout(props: {
           locale={locale}
           messages={messages}
           policyVersion={store.pages.policyVersion(locale)}
+          paymentRenderers={paymentRenderers}
         >
           {props.children}
           <CartDrawer />

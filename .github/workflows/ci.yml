@@ -1,15 +1,15 @@
 name: CI
 
+# Also called by the deployment, for every change on main.
 on:
   pull_request:
-  push:
-    branches: [main]
+  workflow_call:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -23,11 +23,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-          registry-url: https://registry.npmjs.org
       - run: npm ci
-        env:
-          # A token that can only read the private @moduler packages.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_READ_TOKEN }}
       - run: npm run lint
       - run: npm test
       - run: npm run audit
@@ -52,15 +48,12 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-          registry-url: https://registry.npmjs.org
       - run: npm ci
-        env:
-          # A token that can only read the private @moduler packages.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_READ_TOKEN }}
       - run: npm run setup
       - run: npm run build
       - run: npm run migrate
-      - run: npm run seed
+      - run: npm run configure
+      - run: npm run demo
       - run: npx playwright install --with-deps chromium
       - name: Start the store
         run: |
@@ -77,29 +70,12 @@ jobs:
           retention-days: 7
 
   images:
+    # On main, the deployment builds them.
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
-      - run: node scripts/setup.mjs
-      - name: Build the images
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_READ_TOKEN }}
-        run: |
-          printf '//registry.npmjs.org/:_authToken=%s\n' "$NODE_AUTH_TOKEN" > "$RUNNER_TEMP/npmrc"
-          NPMRC_FILE="$RUNNER_TEMP/npmrc" RELEASE=${{ github.sha }} docker compose --profile backup build
-      - run: docker compose --profile '*' config --quiet
-      # What has a fix is an error; the rest is decided upstream.
-      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
-        with:
-          image-ref: store-backend:${{ github.sha }}
-          severity: CRITICAL,HIGH
-          ignore-unfixed: true
-          exit-code: "1"
-      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
-        with:
-          image-ref: store-storefront:${{ github.sha }}
-          severity: CRITICAL,HIGH
-          ignore-unfixed: true
-          exit-code: "1"
+      - uses: ./.github/actions/images
+        with: { prefix: store }

@@ -1,5 +1,5 @@
-import { EmailCapture, Picture, ProductGrid } from "@moduler/storefront-kit";
-import { isGuide, pageMetadata } from "@moduler/storefront-kit/server";
+import { EmailCapture, Picture, ProductGrid } from "@modulerjs/storefront-kit";
+import { isGuide, pageMetadata } from "@modulerjs/storefront-kit/server";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { loadPage } from "@/lib/pages";

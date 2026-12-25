@@ -1,11 +1,16 @@
 #!/bin/sh
 # Back up the databases and the uploaded files, encrypted, to a place off the server.
 #
-# Usage: backup now | test | restore <folder> | schedule
+# Usage: backup now | test | restore <folder> | schedule | state | export | import [latest]
 #   now       back up, then forget what is older than the retention
 #   test      restore the last backup into a temporary Postgres and count the orders
 #   restore   write the last backup to a folder of the container
 #   schedule  back up every day at BACKUP_AT (UTC), and test on the first of the month
+#
+# Used by the `moduler` commands, which exchange tar archives through the input and output:
+#   state     print how many products and operators the store has
+#   export    write the databases, and the uploaded files with "all"
+#   import    load an archive of export, or the last backup, and write its uploaded files
 set -eu
 
 at=${BACKUP_AT:-02:30}
@@ -25,17 +30,62 @@ report() {
     "http://gatus:8080/api/v1/endpoints/jobs_backup/external?success=$1" || true
 }
 
+# The address of a database. The store's own may be on another server.
+address() {
+  case "$1" in
+    medusa) echo "$MEDUSA_DATABASE_URL" ;;
+    umami) echo "postgres://umami:$UMAMI_DB_PASSWORD@postgres:5432/umami" ;;
+    dittofeed) echo "postgres://dittofeed:$DITTOFEED_DB_PASSWORD@postgres:5432/dittofeed" ;;
+  esac
+}
+
+databases="medusa umami dittofeed"
+
+# The databases of tools that never started are empty, and that is fine.
 dump() {
-  PGPASSWORD=$2 pg_dump --host postgres --username "$1" --format custom --file "$dumps/$1.dump" "$1"
+  mkdir -p "$dumps"
+  for name in $databases; do
+    pg_dump --format custom --file "$dumps/$name.dump" "$(address "$name")"
+  done
+}
+
+state() {
+  query() { psql --tuples-only --no-align --command "$1" "$(address medusa)"; }
+  if [ "$(query "SELECT to_regclass('public.user') IS NOT NULL AND to_regclass('public.product') IS NOT NULL")" = t ]; then
+    query 'SELECT (SELECT count(*) FROM product WHERE deleted_at IS NULL) || chr(32) || (SELECT count(*) FROM "user" WHERE deleted_at IS NULL)'
+  else
+    echo "0 0"
+  fi
+}
+
+export_data() {
+  dump
+  # tar only takes one folder, so the uploaded files are linked in it.
+  [ "${1:-databases}" != all ] || ln -s /uploads "$dumps/uploads"
+  tar -c -h -C "$dumps" .
+}
+
+import_data() {
+  mkdir "$work/data" "$work/data/uploads"
+  if [ "${1:-}" = latest ]; then
+    restic restore latest --quiet --host store --target "$work/restored" >&2
+    # The archive has the paths of the container that made it.
+    mv "$work/restored$dumps"/*.dump "$work/data"
+    [ ! -d "$work/restored/uploads" ] || mv "$work/restored/uploads"/* "$work/data/uploads" 2>/dev/null || true
+  else
+    tar -x -C "$work/data"
+  fi
+  for name in $databases; do
+    [ -f "$work/data/$name.dump" ] || continue
+    pg_restore --clean --if-exists --no-owner --exit-on-error \
+      --dbname "$(address "$name")" "$work/data/$name.dump" >&2
+  done
+  tar -c -C "$work/data/uploads" .
 }
 
 backup() {
   restic cat config >/dev/null 2>&1 || restic init
-  mkdir -p "$dumps"
-  dump medusa "$MEDUSA_DB_PASSWORD"
-  # The databases of tools that never started are empty, and that is fine.
-  dump umami "$UMAMI_DB_PASSWORD"
-  dump dittofeed "$DITTOFEED_DB_PASSWORD"
+  dump
   restic backup --quiet --host store "$dumps" /uploads
   restic forget --quiet --host store --group-by host --prune \
     --keep-daily "${BACKUP_KEEP_DAILY:-14}" --keep-weekly "${BACKUP_KEEP_WEEKLY:-8}" \
@@ -72,6 +122,9 @@ case "${1:-}" in
   now) backup ;;
   test) check ;;
   restore) restic restore latest --host store --target "$2" ;;
+  state) state ;;
+  export) export_data "${2:-}" ;;
+  import) import_data "${2:-}" ;;
   schedule)
     # Seconds since midnight; the leading zeros would mean an octal number.
     hours=${at%:*} minutes=${at#*:}
@@ -86,7 +139,7 @@ case "${1:-}" in
     done
     ;;
   *)
-    echo "Usage: backup now | test | restore <folder> | schedule" >&2
+    echo "Usage: backup now | test | restore <folder> | schedule | state | export | import" >&2
     exit 64
     ;;
 esac
